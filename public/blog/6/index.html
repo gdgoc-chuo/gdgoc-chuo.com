@@ -1,12 +1,16 @@
+<!DOCTYPE html>
+<html lang="ja">
 <head>
 	<title>【イベントレポート】GDGoC 関東合同新歓に参加してきました！</title>
 
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width">
+	<meta name="description" content="Google渋谷オフィスで開催された関東合同新歓に参加し、Googleの最新技術を使ったハッカソンに挑戦しました。">
 
 	<link rel="icon" type="image/jpeg" href="https://gdgoc-chuo.com/gdg.jpeg">
 
 	<meta property="og:title" content="【イベントレポート】GDGoC 関東合同新歓に参加してきました！">
+	<meta property="og:description" content="Google渋谷オフィスで開催された関東合同新歓に参加し、Googleの最新技術を使ったハッカソンに挑戦しました。">
 	<meta property="og:type" content="website">
 	<meta property="og:locale" content="ja_JP">
 	<meta property="og:site_name" content="GDGoC Chuo University">
@@ -16,15 +20,29 @@
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:site" content="@gdgs_chuo">
 
-	<link rel="stylesheet" href="/base.css">
-	<link rel="stylesheet" href="/text-page.css">
-	<link rel="stylesheet" href="/text-content.css">
+	<link rel="stylesheet" href="/css/base.css">
+	<link rel="stylesheet" href="/css/text-page.css">
+	<link rel="stylesheet" href="/css/text-content.css">
 </head>
 
 <body>
 	<header>
 		<div id="header-inner">
-			<a id="header-home-link" href="/">GDGoC Chuo University</a>
+			<a id="header-home-link" href="/">
+				<picture>
+					<source srcset="/images/logo/logo-dark.png" media="(prefers-color-scheme: dark)">
+					<img src="/images/logo/logo.png" alt="GDGoC Chuo University" width="1920" height="390">
+				</picture>
+			</a>
+			<button id="menu-button" type="button" popovertarget="header-nav" aria-label="メニュー"></button>
+			<nav id="header-nav" aria-label="メインメニュー" popover>
+				<a href="/about">サークル紹介</a>
+				<a href="/blog" aria-current="true">ブログ</a>
+				<a href="/projects">プロジェクト</a>
+				<a class="join-link" href="/about#join">参加する</a>
+				<a class="icon-link icon-x" href="https://x.com/gdgs_chuo" aria-label="X"></a>
+				<a class="icon-link icon-instagram" href="https://www.instagram.com/gdgs_chuo" aria-label="Instagram"></a>
+			</nav>
 		</div>
 	</header>
 	<main>
@@ -32,6 +50,7 @@
 			<h1 id="イベントレポートgdgoc-関東合同新歓に参加してきました">
 				【イベントレポート】GDGoC 関東合同新歓に参加してきました！
 			</h1>
+			<p class="article-date">2026年5月</p>
 			<p>2026年5月9日、Google渋谷オフィスにて「GDGoC 関東合同新歓」が開催されました！</p>
 			<p>
 				関東のGDGoCメンバーなどが一堂に会する大規模イベントに、GDGoC
@@ -48,5 +67,12 @@
 				Chuoは、メンバーの成長や繋がりを広げるイベントに積極的に参加していきます。これからの活動にもぜひご注目ください！
 			</p>
 		</div>
+		<section class="posts" data-posts="related">
+			<h2 class="posts-heading">おすすめ記事</h2>
+			<p class="posts-more"><a href="/blog">ブログ一覧へ</a></p>
+		</section>
 	</main>
+	<script src="/js/choose.js"></script>
+	<script src="/js/posts.js"></script>
 </body>
+</html>

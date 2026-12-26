@@ -1,0 +1,572 @@
+@import "/css/base.css";
+@import "/css/text-content.css";
+
+main {
+	padding: 3rem 1rem 0;
+	overflow-x: clip;
+}
+
+#main-inner {
+	max-width: 50rem;
+	margin: auto;
+}
+
+/* 1色のドット絵。色はテーマに合わせて変わる */
+.pixel {
+	display: block;
+	width: 3.75rem;
+	height: 3.75rem;
+	background-color: var(--accent-color);
+	mask: var(--icon) center / contain no-repeat;
+}
+
+/* 導入: 机に散らばった写真 */
+#intro {
+	position: relative;
+}
+
+.text-content #intro h1 {
+	margin-bottom: 1rem;
+}
+
+#photos {
+	position: relative;
+	isolation: isolate; /* 写真がヘッダーより上に来ないように */
+	height: 33rem;
+}
+
+.text-content .photo {
+	position: absolute;
+	width: 19rem;
+	margin: 0;
+	padding: 0.6rem 0.6rem 0;
+	background-color: #ffffff;
+	border: solid 1px #dddddd;
+	box-shadow: 0 4px 14px rgb(0 0 0 / 0.15);
+	rotate: var(--tilt);
+	translate: var(--x, 0) var(--y, 0);
+	transition:
+		rotate 0.2s,
+		scale 0.2s;
+}
+
+.photo:nth-child(1) {
+	top: 1rem;
+	left: 0;
+	--tilt: -5deg;
+}
+
+.photo:nth-child(2) {
+	top: 0;
+	right: 0;
+	--tilt: 4deg;
+}
+
+.photo:nth-child(3) {
+	top: 16.5rem;
+	left: 5rem;
+	--tilt: 2deg;
+}
+
+.photo:nth-child(4) {
+	top: 15.5rem;
+	right: 3rem;
+	--tilt: -3deg;
+}
+
+.text-content .photo img {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 3 / 2;
+	margin: 0;
+	object-fit: cover;
+	pointer-events: none;
+}
+
+.text-content .photo figcaption {
+	padding: 0.5rem 0;
+	font-size: 0.8rem;
+	font-style: normal;
+	text-align: center;
+	color: #555555;
+}
+
+#photos.ready .photo {
+	cursor: grab;
+	touch-action: pan-y;
+	user-select: none;
+}
+
+#photos .photo.held {
+	cursor: grabbing;
+	rotate: 0deg;
+	scale: 1.06;
+}
+
+.text-content #photos-hint {
+	margin: 1.5rem 0 0;
+	font-size: 0.8rem;
+	text-align: center;
+	color: var(--muted-color);
+}
+
+.block {
+	margin-top: 5rem;
+}
+
+.text-content .block h2 {
+	margin-top: 0;
+}
+
+/* サークルの目的 */
+.text-content .motto {
+	margin: 0 0 1.5rem;
+	font-size: 1.75rem;
+	font-weight: 700;
+	line-height: 1.6;
+	color: var(--accent-color);
+	word-break: auto-phrase;
+}
+
+.steps {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 2.5rem;
+	margin-top: 2rem;
+}
+
+.text-content .steps li {
+	position: relative;
+	margin: 0;
+	padding: 1.25rem 1rem;
+	list-style: none;
+	text-align: center;
+	border: double 4px var(--accent-color);
+}
+
+.steps li + li::before {
+	content: "▶";
+	position: absolute;
+	top: 50%;
+	right: calc(100% + 1.25rem);
+	translate: 50% -50%;
+	line-height: 1;
+	color: var(--accent-color);
+	animation: step 0.8s steps(2, jump-none) infinite alternate;
+}
+
+@keyframes step {
+	from {
+		transform: translateX(-3px);
+	}
+	to {
+		transform: translateX(3px);
+	}
+}
+
+.steps b {
+	display: block;
+	margin-bottom: 0.35rem;
+	font-size: 1.15rem;
+	font-weight: 700;
+}
+
+.steps span {
+	font-size: 0.8rem;
+	line-height: 1.6;
+	word-break: auto-phrase;
+}
+
+/* Google との関係 */
+.google {
+	display: grid;
+	grid-template-columns: 12rem minmax(0, 1fr);
+	align-items: center;
+	gap: 2.5rem;
+}
+
+.text-content .google img {
+	width: 100%;
+	height: auto;
+	margin: 0;
+	background: none;
+}
+
+.google dd a {
+	color: var(--accent-color);
+	text-decoration: underline;
+}
+
+.google dt {
+	font-weight: 700;
+	line-height: 1.6;
+}
+
+.google dt::before {
+	content: "> ";
+	color: var(--accent-color);
+}
+
+.google dd {
+	margin: 0.35rem 0 1.5rem;
+	font-size: 0.9rem;
+	line-height: 1.8;
+}
+
+.google dd:last-child {
+	margin-bottom: 0;
+}
+
+/* やっていること */
+.cards {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1rem;
+}
+
+.text-content .cards li {
+	margin: 0;
+	padding: 1.5rem 1.25rem;
+	list-style: none;
+	background-color: var(--tile-color);
+}
+
+.text-content .cards h3 {
+	margin: 1.25rem 0 0.35rem;
+}
+
+.text-content .cards p {
+	margin: 0;
+	font-size: 0.85rem;
+	line-height: 1.7;
+	word-break: auto-phrase;
+}
+
+/* ドット絵はカクカク動く */
+.cards li:hover .pixel,
+#calendar li:hover .pixel {
+	animation: hop 0.5s steps(4) infinite;
+}
+
+@keyframes hop {
+	50% {
+		transform: translateY(-0.6rem);
+	}
+}
+
+/* プロジェクト */
+.features {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem;
+}
+
+.text-content .features li {
+	position: relative;
+	margin: 0;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	list-style: none;
+	border: solid 1px var(--line-color);
+}
+
+.text-content .features .wide {
+	grid-column: 1 / -1;
+	flex-direction: row;
+	align-items: center;
+}
+
+.text-content .features img {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 3;
+	margin: 0;
+	object-fit: cover;
+	object-position: top left;
+}
+
+.text-content .features .wide img {
+	width: 50%;
+	object-position: bottom;
+}
+
+.features li > div {
+	padding: 1.25rem;
+}
+
+.text-content .features p {
+	margin: 0;
+	font-size: 0.85rem;
+	line-height: 1.7;
+}
+
+.text-content .features h3 {
+	margin: 0 0 0.35rem;
+}
+
+.text-content .features h3 a {
+	font-weight: inherit;
+	text-decoration: none;
+	color: inherit;
+}
+
+/* カード全体を押せるようにする */
+.features h3 a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.text-content .features li:hover {
+	border-color: var(--accent-color);
+}
+
+.text-content .features li:hover h3 a {
+	color: var(--accent-color);
+}
+
+.text-content .all {
+	margin: 1.5rem 0 0;
+}
+
+/* カレンダー: 横に流して見る */
+#calendar {
+	display: flex;
+	gap: 1rem;
+	padding-bottom: 1rem;
+	overflow-x: auto;
+	scroll-snap-type: x proximity;
+	scrollbar-width: thin;
+	scrollbar-color: var(--accent-color) var(--tile-color);
+}
+
+.text-content #calendar li {
+	flex: none;
+	width: 10.5rem;
+	margin: 0;
+	list-style: none;
+	scroll-snap-align: start;
+	border: solid 1px var(--line-color);
+}
+
+#calendar b {
+	display: block;
+	padding: 0.35rem;
+	font-weight: 700;
+	text-align: center;
+	color: var(--page-color);
+	background-color: var(--accent-color);
+}
+
+#calendar .pixel {
+	margin: 1.75rem auto 1.25rem;
+}
+
+#calendar span {
+	display: block;
+	padding: 0 0.9rem 1.25rem;
+	font-size: 0.85rem;
+	line-height: 1.6;
+	text-align: center;
+	word-break: auto-phrase;
+}
+
+/* よくある質問 */
+details {
+	border-bottom: dashed 1px var(--line-color);
+}
+
+summary {
+	padding: 1rem 0;
+	list-style: none;
+	cursor: pointer;
+	transition: color 0.2s;
+}
+
+summary::-webkit-details-marker {
+	display: none;
+}
+
+summary::before {
+	content: "▶";
+	display: inline-block;
+	margin-right: 0.75em;
+	color: var(--accent-color);
+	transition: rotate 0.15s steps(3);
+}
+
+details[open] summary::before {
+	rotate: 90deg;
+}
+
+summary:hover,
+details[open] summary {
+	color: var(--accent-color);
+}
+
+.text-content details p {
+	margin: 0;
+	padding: 0 0 1.25rem 1.75rem;
+	animation: answer 0.25s ease-out;
+}
+
+@keyframes answer {
+	from {
+		opacity: 0;
+		transform: translateX(-0.75rem);
+	}
+}
+
+/* 参加する */
+.join-box {
+	margin-top: 2rem;
+	text-align: center;
+}
+
+.text-content .join-box p {
+	margin: 1rem 0 0;
+	font-size: 0.85rem;
+	word-break: auto-phrase;
+}
+
+/* もっと知る */
+#follow ul {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 1rem;
+}
+
+.text-content #follow li {
+	margin: 0;
+	list-style: none;
+}
+
+.text-content #follow a {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.9rem;
+	padding: 1.5rem 0.5rem;
+	font-size: 0.85rem;
+	text-decoration: none;
+	color: inherit;
+	background-color: var(--tile-color);
+	transition: color 0.2s;
+}
+
+#follow i {
+	width: 2.25rem;
+	height: 2.25rem;
+	background-color: currentColor;
+	transition: transform 0.2s;
+}
+
+.text-content #follow a:hover {
+	color: var(--accent-color);
+}
+
+#follow a:hover i {
+	transform: scale(1.15) rotate(-6deg);
+}
+
+@media (max-width: 40rem) {
+	#photos {
+		height: 22rem;
+	}
+
+	.text-content .photo {
+		width: 11.5rem;
+		padding: 0.4rem 0.4rem 0;
+	}
+
+	.photo:nth-child(3) {
+		top: 11.5rem;
+		left: 0.5rem;
+	}
+
+	.photo:nth-child(4) {
+		top: 11rem;
+		right: 0.25rem;
+	}
+
+	.cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.text-content .cards li {
+		padding: 1.25rem 1rem;
+	}
+
+	.block {
+		margin-top: 4rem;
+	}
+
+	.text-content .motto {
+		font-size: 1.35rem;
+	}
+
+	/* 矢印を下向きにして縦に並べる */
+	.steps {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2rem;
+	}
+
+	.steps li + li::before {
+		content: "▼";
+		top: -1.15rem;
+		right: 50%;
+		animation: none;
+	}
+
+	.google {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2rem;
+	}
+
+	.text-content .google img {
+		width: 11rem;
+		margin: auto;
+	}
+
+	/* 横に流して見る。次のカードを少しのぞかせる */
+	.features {
+		grid-template-columns: repeat(3, 80%);
+		margin-inline: -1rem;
+		padding-inline: 1rem;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scroll-padding: 1rem;
+		scrollbar-width: none;
+	}
+
+	.text-content .features li {
+		scroll-snap-align: start;
+	}
+
+	.text-content .features .wide {
+		grid-column: auto;
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.text-content .features .wide img {
+		width: 100%;
+	}
+
+	#calendar {
+		margin-inline: -1rem;
+		padding-inline: 1rem;
+		scroll-padding: 1rem;
+		scrollbar-width: none;
+	}
+
+	.text-content .features li:active,
+	.text-content #follow a:active {
+		transform: scale(0.97);
+	}
+
+	#follow ul {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}

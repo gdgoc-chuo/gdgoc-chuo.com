@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<title>幼稚園生も楽しめる！ 体を動かすリズムゲーム「サウンドイッチ」を学園祭に出展しました</title>
+
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width">
+	<meta name="description" content="バトンを振って具材を切るリズムゲームを自作しました。仕組みと、子どもたちでにぎわった当日の様子を紹介します。">
+
+	<link rel="icon" type="image/jpeg" href="https://gdgoc-chuo.com/gdg.jpeg">
+
+	<meta property="og:title" content="幼稚園生も楽しめる！ 体を動かすリズムゲーム「サウンドイッチ」を学園祭に出展しました">
+	<meta property="og:description" content="バトンを振って具材を切るリズムゲームを自作しました。仕組みと、子どもたちでにぎわった当日の様子を紹介します。">
+	<meta property="og:type" content="website">
+	<meta property="og:locale" content="ja_JP">
+	<meta property="og:site_name" content="GDGoC Chuo University">
+	<meta property="og:url" content="https://gdgoc-chuo.com/blog/8">
+	<meta property="og:image" content="https://gdgoc-chuo.com/blog/8/logo.jpg">
+
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@gdgs_chuo">
+
+	<link rel="stylesheet" href="/css/text-page.css">
+</head>
+
+<body>
+	<header>
+		<div id="header-inner">
+			<a id="header-home-link" href="/">
+				<picture>
+					<source srcset="/images/logo/logo-dark.png" media="(prefers-color-scheme: dark)">
+					<img src="/images/logo/logo.png" alt="GDGoC Chuo University" width="1920" height="390">
+				</picture>
+			</a>
+			<button id="menu-button" type="button" popovertarget="header-nav" aria-label="メニュー"></button>
+			<nav id="header-nav" aria-label="メインメニュー" popover>
+				<a href="/about">サークル紹介</a>
+				<a href="/blog" aria-current="true">ブログ</a>
+				<a href="/projects">プロジェクト</a>
+				<a class="join-link" href="/about#join">参加する</a>
+				<a class="icon-link icon-x" href="https://x.com/gdgs_chuo" aria-label="X"></a>
+				<a class="icon-link icon-instagram" href="https://www.instagram.com/gdgs_chuo" aria-label="Instagram"></a>
+			</nav>
+		</div>
+	</header>
+	<main>
+		<div id="main-inner" class="text-content">
+			<h1>幼稚園生も楽しめる！ 体を動かすリズムゲーム「サウンドイッチ」を学園祭に出展しました</h1>
+			<p class="article-date">2026年11月</p>
+			<img src="/blog/8/logo.jpg" alt="リズムゲーム「サウンドイッチ」のロゴ" width="1200" height="900">
+			<p>GDGoC Chuo は、2026年の学園祭に「体で創る！ プログラミングアート」という企画で出展しました！</p>
+			<ul>
+				<li>2026年10月31日（土）＠市ヶ谷田町キャンパス</li>
+				<li>2026年11月1日（日）＠茗荷谷キャンパス</li>
+			</ul>
+			<p>
+				展示したのは、メンバーが一から作ったリズムゲーム「サウンドイッチ」です。サウンド（音）とサンドイッチを掛け合わせた名前のとおり、音楽に合わせてサンドイッチの具材を切っていきます。
+			</p>
+
+			<h2>どんなゲーム？</h2>
+			<p>
+				カメラの前に立ってバトンを持つと、画面に映った自分の手元に剣が現れます。リズムに合わせて飛んでくるパンやハム、チーズ、レタス、ピクルスを、タイミングよくバトンを振って切れば成功です。切った瞬間には、手元のバトンがブルッと震えます。
+			</p>
+			<figure>
+				<img src="/blog/8/play.jpg" alt="カメラの映像の中で、バトンに重なる剣と飛んでくる具材" width="1280" height="720">
+				<figcaption>開発中のゲーム画面。バトンの動きに合わせて剣が動きます</figcaption>
+			</figure>
+			<p>
+				ルールは「音に合わせて振る」だけ。空振りしても減点やゲームオーバーはありません。人前で体を動かすのが少し恥ずかしい人でも、気軽に楽しめるように考えました！
+			</p>
+
+			<h2>バトンもゲームも手作り</h2>
+			<p>
+				バトンの両端には、色の違うボールが付いています。Webカメラの映像からこの2色を探し、バトンの位置と向きを計算して、画面の剣を動かしています。
+			</p>
+			<figure>
+				<img src="/blog/8/prototype.jpg" alt="両端にピンクと緑のボールが付いたバトン" width="800" height="800">
+				<figcaption>バトンの試作品</figcaption>
+			</figure>
+			<p>
+				最初は、カメラで体の動きを読み取る方法も試しました。しかし、速く動くと映像とのずれが目立ってしまいます。そこで、色を目印にする今の方法に切り替えました！
+			</p>
+			<p>
+				また、バトンを構えたままでは具材を切れません。振る速さも見ているので、しっかり振る必要があります。3回続けて成功すると、もらえる点数も増えます。
+			</p>
+			<figure>
+				<img src="/blog/8/baton.jpg" alt="3Dプリンターで作ったバトンの持ち手" width="800" height="800">
+				<figcaption>3Dプリンターで作った持ち手</figcaption>
+			</figure>
+			<p>
+				バトンの持ち手は3Dプリンターで作り、中には振動するモーターと小さなコンピューターが入っています。プログラムだけでなく、イラスト、音楽、電子工作、ポスターなど、それぞれの得意分野を持ち寄って完成させました。
+			</p>
+
+			<h2>子どもたちでにぎわった茗荷谷</h2>
+			<p>
+				1日目の市ヶ谷田町キャンパスは、来場者のほとんどが学生で、落ち着いた一日でした。
+			</p>
+			<p>
+				2日目の茗荷谷キャンパスは前日と打って変わって、子どもたちでにぎわいました。幼稚園生や小学生など100人以上の方に遊びに来てくれて、お客さんが途切れることはありませんでした。受付のアンケートに答えてくれた方だけでも68組・181人。2人以上で来てくれた組の約4分の3が、子ども連れでした。
+			</p>
+			<figure>
+				<img src="/blog/8/room.jpg" alt="子どもがサウンドイッチで遊び、家族連れでにぎわう茗荷谷の教室" width="1280" height="720">
+				<figcaption>家族連れでにぎわう茗荷谷の教室</figcaption>
+			</figure>
+			<p>
+				茗荷谷では、曲がゆっくりで、タイミングが少しずれても成功になる「やさしいモード」も用意しました。待っている間は、昨年の学園祭のために作ったゲーム制作ソフト
+				<a href="https://lav.gdgoc-chuo.com">LAV（ラボ）</a>
+				でも遊べるようにしました。
+			</p>
+			<figure>
+				<img src="/blog/8/screen.jpg" alt="スクリーンに映ったサウンドイッチのタイトル画面" width="1200" height="900">
+				<figcaption>スクリーンに映したタイトル画面</figcaption>
+			</figure>
+			<p>
+				遊び終わった子どもたちは、スコアを見て大喜び！ 999点を出した子もいました。中には、バトンを持っていないのに、画面の剣を振る真似をして遊ぶ子もいました。
+			</p>
+			<figure>
+				<img src="/blog/8/visitor.jpg" alt="バトンを持ってサウンドイッチで遊ぶ子どもと、スクリーンに映った999点のスコア" width="1200" height="900">
+				<figcaption>遊び終わって、スコアは999点！</figcaption>
+			</figure>
+
+			<h2>プログラミングは、体を動かして楽しめる</h2>
+			<p>
+				プログラミングと聞くと、「難しそう」と感じる人も多いと思います。それでも、こんなふうに幼稚園生でも体を動かして楽しめる企画を、自分たちの手で開催できました。これはプログラミングの楽しさを伝える、ひとつの形だと感じました。
+			</p>
+			<p>
+				一方で、待ち時間を短くする工夫や、小さな子どもに合わせた机の高さなど、次に向けた課題も見つかりました。来年は、もっと多くの人に楽しんでもらえる企画を目指します。
+			</p>
+			<p>
+				遊びに来てくださったみなさん、ありがとうございました！
+			</p>
+			<p>
+				GDGoC Chuo では、一緒にものづくりを楽しむ仲間を募集しています。プログラミングが初めての人も、イラストや音楽が好きな人も大歓迎です。興味のある方は、<a href="/about#join">参加方法</a>をご覧ください。
+			</p>
+		</div>
+		<section class="posts" data-posts="related">
+			<h2 class="posts-heading">おすすめ記事</h2>
+			<p class="posts-more"><a href="/blog">ブログ一覧へ</a></p>
+		</section>
+	</main>
+	<script src="/js/choose.js"></script>
+	<script src="/js/posts.js"></script>
+</body>
+</html>

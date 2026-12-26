@@ -1,0 +1,304 @@
+/* ホーム: 最初は1画面をまるごと使うタイトル画面。下にスクロールすると各ページのまとめが出る */
+#hero {
+	position: relative;
+	height: calc(100svh - var(--header-height));
+	min-height: 24rem;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 1rem;
+	border-bottom: solid 1px var(--accent-color);
+	user-select: none;
+	cursor: pointer;
+}
+
+/* 背景でゆらめく文字 */
+#field {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+#art-area {
+	position: relative;
+	/* 200文字 x 61行 を、幅と高さの小さいほうに合わせていっぱいに広げる */
+	font-size: min(0.8vw, calc((100svh - 9rem) / 61));
+	line-height: 1;
+	color: var(--accent-color);
+}
+
+#art {
+	min-width: 200ch;
+	min-height: 61em;
+}
+
+/* キャッチコピーが打たれては消える */
+#tagline {
+	position: relative;
+	min-height: 1.7em;
+	padding: 0 0.75em;
+	line-height: 1.7;
+	text-align: center;
+	background-color: var(--page-color);
+}
+
+#tagline::after {
+	content: "_";
+	color: var(--accent-color);
+	animation: blink 1s steps(2, jump-none) infinite;
+}
+
+@keyframes blink {
+	to {
+		opacity: 0;
+	}
+}
+
+/* 各ページのまとめ */
+.summary {
+	max-width: 60rem;
+	margin: 7rem auto 0;
+	padding: 0 1rem;
+	border: none;
+}
+
+.summary > h2,
+.summary-text > h2 {
+	margin-bottom: 1rem;
+	font-size: 1.5rem;
+	font-weight: 700;
+}
+
+.summary > h2::before,
+.summary-text > h2::before {
+	content: "> ";
+	font-weight: inherit;
+	color: var(--accent-color);
+}
+
+.summary p {
+	line-height: 1.8;
+	word-break: auto-phrase;
+}
+
+.summary .more {
+	margin-top: 1.75rem;
+}
+
+.more a {
+	color: var(--accent-color);
+	text-decoration: underline;
+	text-underline-offset: 0.25em;
+}
+
+.more a::after {
+	content: " →";
+}
+
+/* 最初に、ロゴと名前とひとこと */
+#welcome {
+	text-align: center;
+}
+
+#welcome img {
+	width: 34rem;
+	height: auto;
+	margin: 0 auto 1.5rem;
+}
+
+#welcome h2 {
+	margin-bottom: 1rem;
+	font-size: 2.25rem;
+	line-height: 1.3;
+}
+
+#welcome h2::before {
+	content: none;
+}
+
+#welcome .join-button {
+	margin-top: 1.75rem;
+}
+
+#welcome .join-note {
+	margin-top: 0.75rem;
+	font-size: 0.75rem;
+	color: var(--muted-color);
+}
+
+#home-about {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+	align-items: center;
+	gap: 3rem;
+}
+
+/* 重なった写真。カーソルを乗せると扇のように広がる */
+.stack {
+	position: relative;
+	display: block;
+	aspect-ratio: 4 / 3;
+}
+
+.stack img {
+	position: absolute;
+	top: 14%;
+	left: 12%;
+	width: 72%;
+	height: auto;
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+	border: solid 0.5rem #ffffff;
+	outline: solid 1px var(--line-color);
+	box-shadow: 0 4px 14px rgb(0 0 0 / 0.15);
+	transition: transform 0.4s;
+}
+
+.stack img:nth-child(1) {
+	transform: translate(-12%, -14%) rotate(-7deg);
+}
+
+.stack img:nth-child(2) {
+	transform: translate(14%, 0) rotate(5deg);
+}
+
+.stack img:nth-child(3) {
+	transform: translate(-6%, 26%) rotate(-2deg);
+}
+
+.stack:hover img:nth-child(1) {
+	transform: translate(-16%, -22%) rotate(-12deg);
+}
+
+.stack:hover img:nth-child(2) {
+	transform: translate(19%, -4%) rotate(9deg);
+}
+
+.stack:hover img:nth-child(3) {
+	transform: translate(-8%, 34%) rotate(-4deg);
+}
+
+#project-tiles {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 1rem;
+	margin-top: 1.75rem;
+}
+
+#project-tiles a {
+	display: block;
+	border: solid 2px var(--line-color);
+	transition:
+		border-color 0.15s,
+		transform 0.15s;
+}
+
+#project-tiles img {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1;
+	object-fit: cover;
+}
+
+#project-tiles span {
+	display: block;
+	padding: 0.6rem 0.4rem;
+	overflow: hidden;
+	font-size: 0.8rem;
+	text-align: center;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+#project-tiles a:hover,
+#project-tiles a:focus-visible {
+	outline: none;
+	color: var(--accent-color);
+	border-color: var(--accent-color);
+	transform: translateY(-6px);
+}
+
+/* スクロールして画面に入ると現れる */
+.summary.hidden {
+	opacity: 0;
+	transform: translateY(2.5rem);
+}
+
+.summary.revealed {
+	transition:
+		opacity 0.6s,
+		transform 0.6s;
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+
+@media (max-width: 40rem) {
+	#art-area {
+		font-size: min(0.9vw, calc((100svh - 9rem) / 61));
+	}
+
+	.summary {
+		margin-top: 5rem;
+	}
+
+	#home-about {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2rem;
+	}
+
+	#tagline {
+		font-size: min(0.9rem, 3.9vw);
+	}
+
+	#welcome h2 {
+		font-size: min(1.6rem, 6.8vw);
+	}
+
+	/* 横に流して選ぶ */
+	#project-tiles {
+		grid-template-columns: repeat(5, 62%);
+		margin-inline: -1rem;
+		padding: 0 1rem 0.5rem;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scroll-padding: 1rem;
+		scrollbar-width: none;
+	}
+
+	#project-tiles li {
+		scroll-snap-align: start;
+	}
+
+	#project-tiles span {
+		padding: 0.8rem 0.5rem;
+		font-size: 0.9rem;
+	}
+
+	/* 押したときの手ごたえ */
+	#project-tiles a:active,
+	.stack:active {
+		transform: scale(0.97);
+	}
+
+	.summary .more a {
+		display: block;
+		padding: 0.9rem;
+		text-align: center;
+		text-decoration: none;
+		border: solid 1px var(--accent-color);
+	}
+
+	.summary .more a:active {
+		color: var(--page-color);
+		background-color: var(--accent-color);
+	}
+}

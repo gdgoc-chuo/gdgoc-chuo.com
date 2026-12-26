@@ -1,0 +1,22 @@
+@import "/css/base.css";
+@import "/css/text-content.css";
+@import "/css/posts.css";
+
+main {
+	padding: 3rem 1rem 0 1rem;
+}
+
+#main-inner {
+	max-width: 50rem;
+	margin: auto;
+}
+
+.text-content h1:has(+ .article-date) {
+	margin-bottom: 0.75rem;
+}
+
+.text-content .article-date {
+	margin: 0 0 2rem;
+	font-size: 0.875rem;
+	color: var(--muted-color);
+}

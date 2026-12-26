@@ -1,12 +1,16 @@
+<!DOCTYPE html>
+<html lang="ja">
 <head>
 	<title>プロジェクト</title>
 
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width">
+	<meta name="description" content="GDGoC Chuo University のメンバーが開発したアプリ、ゲーム制作ソフト、プログラミング言語などを紹介します。">
 
 	<link rel="icon" type="image/jpeg" href="https://gdgoc-chuo.com/gdg.jpeg">
 
 	<meta property="og:title" content="プロジェクト">
+	<meta property="og:description" content="GDGoC Chuo University のメンバーが開発したアプリ、ゲーム制作ソフト、プログラミング言語などを紹介します。">
 	<meta property="og:type" content="website">
 	<meta property="og:locale" content="ja_JP">
 	<meta property="og:site_name" content="GDGoC Chuo University">
@@ -16,54 +20,151 @@
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:site" content="@gdgs_chuo">
 
-	<link rel="stylesheet" href="/text-page.css">
+	<link rel="stylesheet" href="/css/projects.css">
 </head>
 
 <body>
 	<header>
 		<div id="header-inner">
-			<a id="header-home-link" href="/">GDGoC Chuo University</a>
+			<a id="header-home-link" href="/">
+				<picture>
+					<source srcset="/images/logo/logo-dark.png" media="(prefers-color-scheme: dark)">
+					<img src="/images/logo/logo.png" alt="GDGoC Chuo University" width="1920" height="390">
+				</picture>
+			</a>
+			<button id="menu-button" type="button" popovertarget="header-nav" aria-label="メニュー"></button>
+			<nav id="header-nav" aria-label="メインメニュー" popover>
+				<a href="/about">サークル紹介</a>
+				<a href="/blog">ブログ</a>
+				<a href="/projects" aria-current="page">プロジェクト</a>
+				<a class="join-link" href="/about#join">参加する</a>
+				<a class="icon-link icon-x" href="https://x.com/gdgs_chuo" aria-label="X"></a>
+				<a class="icon-link icon-instagram" href="https://www.instagram.com/gdgs_chuo" aria-label="Instagram"></a>
+			</nav>
 		</div>
 	</header>
 	<main>
-		<div id="main-inner" class="text-content">
-			<h1>プロジェクト</h1>
-			<p>サークルメンバーが個人で作成したプロジェクトも一部含まれています。</p>
-			<ul>
-				<li>
-					Chuinfo（<a
-						href="https://apps.apple.com/jp/app/chuinfo-%E4%B8%AD%E5%A4%AE%E5%A4%A7%E7%94%9F%E5%90%91%E3%81%91%E9%9D%9E%E5%85%AC%E5%BC%8F%E3%82%A2%E3%83%97%E3%83%AA/id6670358906"
-						>iOS</a
-					>,
-					<a href="https://play.google.com/store/apps/details?id=com.myml_12.chuinfo&pli=1"
-						>Android</a
-					>）：中央大生のための、大学 Web	サービスと連携する様々な便利機能がついたアプリ。
-				</li>
-				<li>
-					<a href="https://lav.gdgoc-chuo.com"
-						>LAV（ラボ）</a
-					>：ウェブ上で動くレトロ風の仮想ゲーム機とゲーム制作ソフト。プログラミングやキャラクターデザイン、効果音の制作などをすべてひとつの場所で行え、作ったゲームをすぐに遊べます。2025年
-					iTLFest と白門祭（茗荷谷キャンパス）で行ったゲーム開発体験で使いました。（<a
-						href="https://github.com/gdgoc-chuo/lav"
-						>GitHub</a
-					>）
-				</li>
-				<li>
-					<a href="https://github.com/gdgoc-chuo/lav/blob/main/documentation/puffin-jp.md"
-						>Puffin</a
-					>：初心者向けの自作言語。LAV のゲームのプログラミング言語として使われています。
-				</li>
-				<li>
-					<a href="https://itl-1f-map.vercel.app"
-						>itl-1f-map</a
-					>：市ヶ谷田町キャンパス1階で、今いる場所を共有するWeb地図アプリ。サイト上でタップしてピンを刺し、シェアボタンからLINEなどで共有できる仕組み。
-				</li>
-				<li>
-					<a href="https://itl-classrooms.gdgoc-chuo.com"
-						>iTL classrooms</a
-					>：中央大学市ヶ谷田町キャンパスの各教室の空き状況を確認できます。
-				</li>
-			</ul>
+		<div id="main-inner">
+			<div id="title">
+				<h1>プロジェクト</h1>
+			</div>
+			<div id="projects" role="radiogroup" aria-label="プロジェクトを選択">
+				<div class="project">
+					<label class="project-tile">
+						<input type="radio" name="project" checked>
+						<img src="/blog/4/timetable-light.jpeg" alt="" width="634" height="1280" style="object-position: top">
+						<span>Chuinfo</span>
+					</label>
+					<div class="project-detail">
+						<div class="project-image"><img src="/blog/4/timetable-light.jpeg" alt="" width="634" height="1280" style="object-position: top"></div>
+						<div class="project-text">
+							<p class="project-meta">iOS / Android アプリ <span class="project-date">2024年9月公開</span></p>
+							<h2 class="project-name">Chuinfo</h2>
+							<p class="project-description">中央大生のための、大学 Web サービスと連携する様々な便利機能がついたアプリ。</p>
+							<ul class="project-links">
+								<li><a href="https://apps.apple.com/jp/app/chuinfo-%E4%B8%AD%E5%A4%AE%E5%A4%A7%E7%94%9F%E5%90%91%E3%81%91%E9%9D%9E%E5%85%AC%E5%BC%8F%E3%82%A2%E3%83%97%E3%83%AA/id6670358906">App Store</a></li>
+								<li><a href="https://play.google.com/store/apps/details?id=com.myml_12.chuinfo&amp;pli=1">Google Play</a></li>
+								<li><a href="/blog/4">開発の話</a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				<div class="project">
+					<label class="project-tile">
+						<input type="radio" name="project">
+						<img src="/blog/2/editor.jpeg" alt="" width="1280" height="822" style="object-position: left">
+						<span>LAV（ラボ）</span>
+					</label>
+					<div class="project-detail">
+						<div class="project-image"><img src="/blog/2/editor.jpeg" alt="" width="1280" height="822" style="object-position: left"></div>
+						<div class="project-text">
+							<p class="project-meta">ゲーム制作ソフト <span class="project-date">2025年11月公開</span></p>
+							<h2 class="project-name">LAV（ラボ）</h2>
+							<p class="project-description">ウェブ上で動くレトロ風の仮想ゲーム機とゲーム制作ソフト。プログラミングやキャラクターデザイン、効果音の制作をひとつの場所で行え、作ったゲームをすぐに遊べます。</p>
+							<ul class="project-links">
+								<li><a href="https://lav.gdgoc-chuo.com">使ってみる</a></li>
+								<li><a href="https://github.com/gdgoc-chuo/lav">GitHub</a></li>
+								<li><a href="/blog/2">体験企画の様子</a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				<div class="project">
+					<label class="project-tile">
+						<input type="radio" name="project">
+						<img src="/blog/3/puffin.jpeg" alt="" width="1280" height="853">
+						<span>Puffin</span>
+					</label>
+					<div class="project-detail">
+						<div class="project-image"><img src="/blog/3/puffin.jpeg" alt="" width="1280" height="853"></div>
+						<div class="project-text">
+							<p class="project-meta">プログラミング言語 <span class="project-date">2025年11月公開</span></p>
+							<h2 class="project-name">Puffin</h2>
+							<p class="project-description">初心者向けの自作言語。LAV のゲームのプログラミング言語として使われています。</p>
+							<ul class="project-links">
+								<li><a href="https://github.com/gdgoc-chuo/lav/blob/main/documentation/puffin-jp.md">ドキュメント</a></li>
+								<li><a href="/blog/3">開発の話</a></li>
+							</ul>
+							<p class="project-credit"><a href="https://commons.wikimedia.org/wiki/File:Puffin_Latrabjarg_Iceland.jpg" target="_blank">"Puffin (Fratercula arctica) at Látrabjarg, Iceland."</a> by Henrik Thorburn, licensed under <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="license noopener noreferrer">CC BY 3.0</a>.</p>
+						</div>
+					</div>
+				</div>
+				<div class="project">
+					<label class="project-tile">
+						<input type="radio" name="project">
+						<img src="/images/projects/itl-1f-map.png" alt="" width="810" height="540">
+						<span>itl-1f-map</span>
+					</label>
+					<div class="project-detail">
+						<div class="project-image"><img src="/images/projects/itl-1f-map.png" alt="" width="810" height="540"></div>
+						<div class="project-text">
+							<p class="project-meta">Web アプリ <span class="project-date">2026年3月公開</span></p>
+							<h2 class="project-name">itl-1f-map</h2>
+							<p class="project-description">市ヶ谷田町キャンパス1階で、今いる場所を共有するWeb地図アプリ。サイト上でタップしてピンを刺し、シェアボタンからLINEなどで共有できる仕組み。</p>
+							<ul class="project-links">
+								<li><a href="https://itl-1f-map.vercel.app">使ってみる</a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				<div class="project">
+					<label class="project-tile">
+						<input type="radio" name="project">
+						<img src="/images/projects/itl-classrooms.png" alt="" width="1200" height="800">
+						<span>iTL classrooms</span>
+					</label>
+					<div class="project-detail">
+						<div class="project-image"><img src="/images/projects/itl-classrooms.png" alt="" width="1200" height="800"></div>
+						<div class="project-text">
+							<p class="project-meta">Web アプリ <span class="project-date">2025年12月公開</span></p>
+							<h2 class="project-name">iTL classrooms</h2>
+							<p class="project-description">中央大学市ヶ谷田町キャンパスの各教室の空き状況を確認できます。</p>
+							<ul class="project-links">
+								<li><a href="https://itl-classrooms.gdgoc-chuo.com">使ってみる</a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				<div class="project" id="random" hidden>
+					<label class="project-tile">
+						<input type="radio" name="project">
+						<b aria-hidden="true">?</b>
+						<span>ランダム</span>
+					</label>
+					<div class="project-detail">
+						<div class="project-image"><img id="random-image" src="/blog/2/editor.jpeg" alt=""></div>
+						<div class="project-text">
+							<p class="random-meta">No.??</p>
+							<h2 class="project-name">ランダム</h2>
+							<p class="project-description">何が出るかはお楽しみ。「?」を押すとスタート！</p>
+						</div>
+					</div>
+				</div>
+			</div>
+			<p id="keys"><kbd>←</kbd> <kbd>→</kbd> 選ぶ　<kbd>Enter</kbd> 開く　<kbd>R</kbd> ランダム</p>
 		</div>
 	</main>
+	<script src="/js/choose.js"></script>
+	<script src="/js/projects.js"></script>
 </body>
+</html>

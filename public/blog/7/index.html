@@ -1,8 +1,11 @@
+<!DOCTYPE html>
+<html lang="ja">
 <head>
   <title>2026年度中央大学国際情報学部オープンキャンパスの振り返り</title>
 
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width" />
+  <meta name="description" content="高校生向けに、画像認識AIを使ったWebアプリ作りの体験企画を担当しました。準備と当日の運営で得た気づきや反省点をまとめます。" />
 
   <link rel="icon" type="image/jpeg" href="https://gdgoc-chuo.com/gdg.jpeg" />
 
@@ -10,29 +13,45 @@
     property="og:title"
     content="2026年度中央大学国際情報学部オープンキャンパスの振り返り"
   />
+  <meta property="og:description" content="高校生向けに、画像認識AIを使ったWebアプリ作りの体験企画を担当しました。準備と当日の運営で得た気づきや反省点をまとめます。" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ja_JP" />
   <meta property="og:site_name" content="GDGoC Chuo University" />
   <meta property="og:url" content="https://gdgoc-chuo.com/blog/7" />
-  <meta property="og:image" content="https://gdgoc-chuo.com/gdg.jpeg" />
+  <meta property="og:image" content="https://gdgoc-chuo.com/blog/7/speaker.jpg" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@gdgs_chuo" />
 
-  <link rel="stylesheet" href="/base.css" />
-  <link rel="stylesheet" href="/text-page.css" />
-  <link rel="stylesheet" href="/text-content.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/text-page.css" />
+  <link rel="stylesheet" href="/css/text-content.css" />
 </head>
 
 <body>
   <header>
     <div id="header-inner">
-      <a id="header-home-link" href="/">GDGoC Chuo University</a>
+      <a id="header-home-link" href="/">
+        <picture>
+          <source srcset="/images/logo/logo-dark.png" media="(prefers-color-scheme: dark)">
+          <img src="/images/logo/logo.png" alt="GDGoC Chuo University" width="1920" height="390">
+        </picture>
+      </a>
+      <button id="menu-button" type="button" popovertarget="header-nav" aria-label="メニュー"></button>
+      <nav id="header-nav" aria-label="メインメニュー" popover>
+        <a href="/about">サークル紹介</a>
+        <a href="/blog" aria-current="true">ブログ</a>
+        <a href="/projects">プロジェクト</a>
+        <a class="join-link" href="/about#join">参加する</a>
+        <a class="icon-link icon-x" href="https://x.com/gdgs_chuo" aria-label="X"></a>
+        <a class="icon-link icon-instagram" href="https://www.instagram.com/gdgs_chuo" aria-label="Instagram"></a>
+      </nav>
     </div>
   </header>
   <main>
     <div id="main-inner" class="text-content">
       <h1>2026年度中央大学国際情報学部オープンキャンパスの振り返り</h1>
+      <p class="article-date">2026年8月</p>
       <p>
         8月はじめに開催された中央大学国際情報学部のオープンキャンパスにおいて、GDGoC
         Chuoは来場者向けの体験型技術セッションを担当しました！
@@ -93,5 +112,12 @@
       </p>
       <img src="/blog/7/speaker.jpg" alt="解説の様子" />
     </div>
+    <section class="posts" data-posts="related">
+      <h2 class="posts-heading">おすすめ記事</h2>
+      <p class="posts-more"><a href="/blog">ブログ一覧へ</a></p>
+    </section>
   </main>
+  <script src="/js/choose.js"></script>
+  <script src="/js/posts.js"></script>
 </body>
+</html>

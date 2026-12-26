@@ -1,0 +1,377 @@
+@import "/css/base.css";
+@import "/css/select.css";
+
+/* ゲームのキャラクター選択画面 */
+#title {
+	margin-bottom: 1.25rem;
+}
+
+h1 {
+	font-size: 1.5rem;
+	font-weight: 700;
+}
+
+h1::after {
+	content: "_";
+	font-weight: inherit;
+	color: var(--accent-color);
+	animation: blink 1s steps(2, jump-none) infinite;
+}
+
+#projects {
+	flex: 1;
+	min-height: 0;
+	counter-reset: project;
+	display: grid;
+	--tile: clamp(4.5rem, min(14svh, 13vw), 7rem); /* タイルは正方形 */
+	grid-template-columns: repeat(6, var(--tile));
+	grid-template-rows: minmax(0, 1fr) auto;
+	justify-content: space-between;
+}
+
+.project {
+	display: contents;
+}
+
+.project[hidden] {
+	display: none;
+}
+
+/* 選択中のプロジェクト。全件を同じ場所に重ね、選ばれたものだけ見せる */
+.project-detail {
+	counter-increment: project;
+	grid-column: 1 / -1;
+	grid-row: 1;
+	min-height: 0;
+	display: flex;
+	gap: 2.5rem;
+	margin-bottom: 2.75rem;
+	visibility: hidden;
+}
+
+.project.shown .project-detail,
+#projects:not(.ready) .project:has(input:checked) .project-detail {
+	visibility: visible;
+}
+
+/* 昔のゲーム画面のような正方形 */
+.project-image {
+	position: relative;
+	flex: none;
+	height: 100%;
+	max-width: 55%;
+	aspect-ratio: 1;
+	min-height: 0;
+	overflow: hidden;
+	background-color: var(--tile-color);
+	border: solid 1px var(--accent-color);
+}
+
+.project-image img,
+.project-tile img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* 古いモニター風の走査線 */
+.project-image::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: repeating-linear-gradient(rgb(0 0 0 / 0.1) 0 1px, transparent 1px 4px);
+	pointer-events: none;
+}
+
+.project-text {
+	flex: 1;
+	min-width: 0;
+	align-self: center;
+}
+
+.project-meta {
+	display: flex;
+	flex-wrap: wrap;
+	column-gap: 0.75em;
+	font-size: 0.85rem;
+	color: var(--muted-color);
+}
+
+.project-meta::before {
+	content: "No." counter(project, decimal-leading-zero) " ";
+	color: var(--accent-color);
+}
+
+.project-name {
+	margin-top: 0.35rem;
+	font-size: 1.75rem;
+	font-weight: 700;
+	line-height: 1.3;
+	white-space: nowrap;
+}
+
+.project-description {
+	margin-top: 0.75rem;
+	font-size: 0.85rem;
+	line-height: 1.7;
+}
+
+.project-links {
+	margin-top: 0.75rem;
+	font-size: 0.9rem;
+	line-height: 1.9;
+}
+
+.project-links a {
+	color: var(--accent-color);
+}
+
+.project-links a::before {
+	content: "> ";
+}
+
+.project-links a:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.project-credit {
+	margin-top: 0.5rem;
+	font-size: 0.65rem;
+	line-height: 1.5;
+	color: var(--muted-color);
+}
+
+.project-credit a {
+	text-decoration: underline;
+}
+
+/* 選択用のタイル */
+.project-tile {
+	position: relative;
+	display: block;
+	width: 100%;
+	cursor: pointer;
+}
+
+.project-tile input {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.project-tile img,
+.project-tile b {
+	height: var(--tile);
+	outline: solid 1px var(--line-color);
+	transition:
+		filter 0.2s,
+		opacity 0.2s,
+		transform 0.2s;
+}
+
+.project-tile img {
+	filter: grayscale(1);
+	opacity: 0.45;
+}
+
+.project-tile:hover img {
+	filter: none;
+	opacity: 0.8;
+	transform: translateY(-4px);
+}
+
+/* ランダムで回っている間、候補が順に光る */
+.project-tile.rolling img {
+	filter: none;
+	opacity: 1;
+	outline: solid 3px var(--accent-color);
+}
+
+/* 選んだ瞬間に点滅し、そのあと上の画面が切り替わる */
+.project-tile.blink :is(img, b) {
+	animation: flash 0.1s steps(2, jump-none) 4 alternate;
+}
+
+.project-tile input:checked + :is(img, b) {
+	filter: none;
+	opacity: 1;
+	outline: solid 3px var(--accent-color);
+	outline-offset: 3px;
+	transform: none;
+}
+
+.project-tile input:focus-visible + :is(img, b) {
+	outline-style: double;
+	outline-width: 5px;
+}
+
+/* 選択中を示す 1P マーカー */
+.project-tile:has(input:checked)::before {
+	content: "1P▼";
+	position: absolute;
+	bottom: calc(100% + 0.6rem);
+	left: 0;
+	right: 0;
+	font-size: 0.85rem;
+	font-weight: 700;
+	line-height: 1;
+	text-align: center;
+	color: var(--accent-color);
+	animation: bounce 0.8s steps(2, jump-none) infinite alternate;
+}
+
+.project-tile span {
+	display: block;
+	margin-top: 0.75rem;
+	font-size: 0.75rem;
+	line-height: 1.4;
+	text-align: center;
+	color: var(--muted-color);
+}
+
+.project-tile input:checked ~ span {
+	color: var(--accent-color);
+}
+
+.project-tile b {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 2rem;
+	font-weight: 700;
+	color: var(--accent-color);
+	background-color: var(--tile-color);
+}
+
+.project-tile:hover input:not(:checked) + b {
+	transform: translateY(-4px);
+}
+
+.random-meta {
+	font-size: 0.85rem;
+	color: var(--accent-color);
+}
+
+/* 選んだときの登場アニメーション */
+.project.shown:not(#random) .project-image img {
+	animation: enter-image 0.3s steps(6);
+}
+
+.project.shown .project-text {
+	animation: enter-text 0.3s ease-out;
+}
+
+@keyframes enter-image {
+	from {
+		clip-path: inset(0 100% 0 0);
+	}
+	to {
+		clip-path: inset(0);
+	}
+}
+
+@keyframes enter-text {
+	from {
+		opacity: 0;
+		transform: translateX(1rem);
+	}
+}
+
+@keyframes bounce {
+	to {
+		transform: translateY(-5px);
+	}
+}
+
+@keyframes blink {
+	to {
+		opacity: 0;
+	}
+}
+
+/* タッチ操作の端末ではキーの説明を出さない */
+@media (hover: none), (max-width: 40rem) {
+	#keys {
+		display: none;
+	}
+}
+
+/* スマホでは選択タイルを上、詳細を下に */
+@media (max-width: 40rem) {
+	main {
+		min-height: 37rem;
+		padding-top: 1rem;
+	}
+
+	#title {
+		margin-bottom: 2rem;
+	}
+
+	#projects {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		grid-template-rows: auto minmax(0, 1fr);
+		column-gap: 0.75rem;
+	}
+
+	.project-detail {
+		grid-row: 2;
+		flex-direction: column;
+		gap: 0.75rem;
+		margin-top: 1.25rem;
+		margin-bottom: 0;
+	}
+
+	.project-detail {
+		touch-action: pan-y pinch-zoom;
+	}
+
+	.project-image {
+		flex: 1;
+		width: 100%;
+		max-width: none;
+		height: auto;
+		aspect-ratio: auto;
+	}
+
+	.project-text {
+		flex: none;
+		align-self: stretch;
+	}
+
+	.project-name {
+		font-size: 1.4rem;
+	}
+
+	.project-links a {
+		display: block;
+		padding: 0.4rem 0;
+	}
+
+	.project-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 1.25rem;
+	}
+
+	.project-tile img,
+	.project-tile b {
+		height: auto;
+		aspect-ratio: 1;
+	}
+
+	.project-tile b {
+		font-size: 1.25rem;
+	}
+
+	/* 名前は詳細側に出るため、タイルでは読み上げ専用にする */
+	.project-tile span {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+}

@@ -1,0 +1,327 @@
+* {
+	margin: 0;
+	padding: 0;
+	font-size: inherit;
+	font-weight: normal;
+	color: inherit;
+	background: none;
+	border: none;
+	background-color: transparent;
+	appearance: none;
+	box-sizing: border-box;
+	text-decoration: none;
+}
+
+button {
+	font-family: inherit;
+}
+
+html {
+	--header-height: 3.5rem;
+	scroll-padding-top: calc(var(--header-height) + 1rem);
+	scrollbar-gutter: stable; /* スクロールバーの有無でヘッダーがずれないように */
+	font-family: "SF Mono", "Operator Mono", "Roboto Mono", "Menlo", "Monaco", "Consolas", monospace;
+	font-size: 1rem;
+	color-scheme: light dark; /* スクロールバーなども明暗に合わせる */
+	--accent-color: #cf0100;
+	--muted-color: #666666;
+	--line-color: #dddddd;
+	--tile-color: #f4f4f4;
+	--page-color: #ffffff;
+	--field-color: #d4d4d4;
+}
+
+@media (prefers-color-scheme: dark) {
+	html {
+		--accent-color: #ff8181;
+		--muted-color: #a0a0a0;
+		--line-color: #333333;
+		--tile-color: #1c1c1c;
+		--page-color: #0e0e0e;
+		--field-color: #3a3a3a;
+		background-color: #0e0e0e;
+		color: #eaeaea;
+	}
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+	display: block;
+	max-width: 100%;
+}
+
+ul,
+ol {
+	list-style: none;
+}
+
+/* どのページでも同じ位置に固定する */
+header {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	flex: none;
+	height: var(--header-height);
+	padding: 0 1rem;
+	border-bottom: solid 1px var(--accent-color);
+	background-color: var(--page-color);
+}
+
+#header-inner {
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.5rem;
+}
+
+/* ロゴの画像には余白が含まれているので、その分だけ左に寄せる */
+#header-home-link {
+	flex: none;
+	height: 100%;
+	margin-left: -1rem;
+}
+
+#header-home-link picture {
+	display: contents;
+}
+
+#header-home-link img {
+	width: auto;
+	height: 100%;
+}
+
+#header-nav {
+	position: static;
+	display: flex;
+	align-items: center;
+	gap: 1.5rem;
+	overflow: visible;
+	font-size: 0.9rem;
+	line-height: 1.5;
+	white-space: nowrap;
+}
+
+#menu-button {
+	display: none;
+}
+
+#header-nav a {
+	transition: color 0.2s;
+}
+
+#header-nav a:hover,
+#header-nav a[aria-current] {
+	color: var(--accent-color);
+}
+
+#header-nav a[aria-current] {
+	text-decoration: underline;
+	text-underline-offset: 0.4em;
+}
+
+@media (max-width: 48rem) {
+	#header-inner {
+		gap: 0.5rem;
+	}
+
+	#header-nav {
+		gap: 0.6rem;
+		font-size: 0.75rem;
+	}
+}
+
+/* ロゴは文字色に合わせて塗る */
+.icon-link {
+	width: 1.15rem;
+	height: 1.15rem;
+	background-color: currentColor;
+	mask: var(--icon) center / contain no-repeat;
+}
+
+.icon-x {
+	--icon: url("/images/icons/x.svg");
+}
+
+.icon-instagram {
+	--icon: url("/images/icons/instagram.svg");
+}
+
+main {
+	margin-bottom: 6rem;
+}
+
+/* 参加を案内するボタン */
+#header-nav .join-link {
+	padding: 0.15rem 0.7rem;
+	border: solid 1px var(--accent-color);
+	color: var(--accent-color);
+}
+
+#header-nav .join-link:hover {
+	color: var(--page-color);
+	background-color: var(--accent-color);
+}
+
+.join-button {
+	display: inline-block;
+	padding: 0.9rem 2.25rem;
+	font-weight: 700;
+	color: var(--page-color);
+	background-color: var(--accent-color);
+	transition: transform 0.15s;
+}
+
+.join-button::before {
+	content: "▶ ";
+}
+
+.join-button:hover {
+	transform: translateY(-3px);
+}
+
+.join-button:active {
+	transform: scale(0.97);
+}
+
+/* 選んだものが点滅する（choose.js） */
+.chosen {
+	outline: solid 3px var(--accent-color);
+	outline-offset: -3px;
+	animation: flash 0.1s steps(2, jump-none) 6 alternate;
+}
+
+@keyframes flash {
+	to {
+		opacity: 0.15;
+	}
+}
+
+/* スマホでは画面いっぱいに開くメニューにする（popover なので JavaScript は不要） */
+@media (max-width: 40rem) {
+	@supports selector(:popover-open) {
+		html {
+			--header-height: 3.25rem;
+		}
+
+		#menu-button {
+			position: relative;
+			display: block;
+			width: 2.75rem;
+			height: 2.75rem;
+			margin-right: -0.6rem;
+			cursor: pointer;
+		}
+
+		#menu-button::before,
+		#menu-button::after {
+			content: "";
+			position: absolute;
+			left: 0.6rem;
+			right: 0.6rem;
+			height: 3px;
+			background-color: var(--accent-color);
+			transition:
+				top 0.2s steps(4),
+				rotate 0.2s steps(4);
+		}
+
+		#menu-button::before {
+			top: 1.05rem;
+		}
+
+		#menu-button::after {
+			top: 1.55rem;
+		}
+
+		header:has(#header-nav:popover-open) #menu-button::before {
+			top: 1.3rem;
+			rotate: 45deg;
+		}
+
+		header:has(#header-nav:popover-open) #menu-button::after {
+			top: 1.3rem;
+			rotate: -45deg;
+		}
+
+		html:has(#header-nav:popover-open) {
+			overflow: hidden;
+		}
+
+		#header-nav {
+			position: fixed;
+			inset: var(--header-height) 0 0;
+			display: none;
+			width: auto;
+			height: auto;
+			max-width: none;
+			padding: 1rem 1.5rem 2rem;
+			overflow-y: auto;
+			background-color: var(--page-color);
+		}
+
+		#header-nav:popover-open {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			align-content: start;
+			gap: 0;
+		}
+
+		#header-nav a:not(.icon-link) {
+			grid-column: 1 / -1;
+			padding: 1.5rem 0;
+			font-size: 1.6rem;
+			font-weight: 700;
+			border-bottom: dashed 1px var(--line-color);
+			animation: menu-item 0.25s ease-out backwards;
+		}
+
+		#header-nav a:not(.icon-link)::before {
+			content: "> ";
+			font-weight: 400;
+			color: var(--accent-color);
+		}
+
+		#header-nav .join-link,
+		#header-nav .join-link:hover {
+			border: none;
+			border-bottom: dashed 1px var(--line-color);
+			color: var(--accent-color);
+			background: none;
+			animation-delay: 0.18s;
+		}
+
+		#header-nav a[aria-current] {
+			text-decoration: none;
+		}
+
+		#header-nav a[aria-current]::before {
+			content: "▶ ";
+			font-size: 1rem;
+		}
+
+		#header-nav a:nth-child(2) {
+			animation-delay: 0.06s;
+		}
+
+		#header-nav a:nth-child(3) {
+			animation-delay: 0.12s;
+		}
+
+		#header-nav .icon-link {
+			width: 100%;
+			height: 2rem;
+			margin-top: 2.5rem;
+		}
+	}
+}
+
+@keyframes menu-item {
+	from {
+		opacity: 0;
+		transform: translateX(-1.5rem);
+	}
+}
