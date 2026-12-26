@@ -1,0 +1,154 @@
+@import "/css/base.css";
+
+main {
+	padding: 4rem 1rem 0 1rem;
+}
+
+#main-inner {
+	max-width: 50rem;
+	margin: auto;
+}
+
+h1 {
+	font-size: 2.5rem;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+#lead {
+	margin-top: 0.75rem;
+	margin-bottom: 3rem;
+	line-height: 1.7;
+	color: var(--muted-color);
+}
+
+/* 一覧 */
+.entry {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 12rem;
+	gap: 2rem;
+	align-items: center;
+	padding: 2rem 0;
+	border-top: solid 1px var(--line-color);
+}
+
+.entry:last-child {
+	border-bottom: solid 1px var(--line-color);
+}
+
+.entry-meta {
+	font-size: 0.85rem;
+	color: var(--muted-color);
+}
+
+.entry-title {
+	margin-top: 0.5rem;
+	font-size: 1.15rem;
+	font-weight: 700;
+	line-height: 1.5;
+	word-break: auto-phrase;
+	overflow-wrap: anywhere;
+}
+
+.entry-title a {
+	font-weight: inherit;
+	transition: color 0.2s;
+}
+
+/* リンクの範囲を項目全体に広げる */
+.entry-title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.entry-description {
+	margin-top: 0.5rem;
+	font-size: 0.9rem;
+	line-height: 1.7;
+	color: var(--muted-color);
+}
+
+.entry-image {
+	aspect-ratio: 3 / 2;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: var(--tile-color);
+}
+
+.entry-image img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.4s;
+}
+
+/* 画像がない項目 */
+.entry-image:empty::before {
+	content: "< >";
+	font-size: 2rem;
+	font-weight: 700;
+	color: var(--accent-color);
+}
+
+.entry:hover .entry-title a {
+	color: var(--accent-color);
+}
+
+.entry:hover .entry-image img {
+	transform: scale(1.03);
+}
+
+.entry-title a:focus-visible {
+	outline: none;
+}
+
+.entry:has(.entry-title a:focus-visible) {
+	outline: solid 2px var(--accent-color);
+	outline-offset: 4px;
+}
+
+@media (max-width: 40rem) {
+	main {
+		padding-top: 2.5rem;
+	}
+
+	h1 {
+		font-size: 2rem;
+	}
+
+	#lead {
+		margin-bottom: 2rem;
+	}
+
+	.entry {
+		grid-template-columns: minmax(0, 1fr) 6rem;
+		grid-template-rows: auto 1fr;
+		gap: 0 1rem;
+		align-items: start;
+		padding: 1.5rem 0;
+	}
+
+	/* 説明を画像の下に全幅で表示 */
+	.entry > div:first-child {
+		display: contents;
+	}
+
+	.entry-description {
+		grid-column: 1 / -1;
+		margin-top: 0.75rem;
+	}
+
+	.entry-image {
+		grid-column: 2;
+		grid-row: 1 / 3;
+		aspect-ratio: 1;
+	}
+
+	.entry-title {
+		font-size: 1rem;
+	}
+}

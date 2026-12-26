@@ -1,12 +1,16 @@
+<!DOCTYPE html>
+<html lang="ja">
 <head>
   <title>ブログ</title>
 
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width" />
+  <meta name="description" content="GDGoC Chuo University のメンバーが、開発の裏側やイベントの様子を紹介するブログです。" />
 
   <link rel="icon" type="image/jpeg" href="https://gdgoc-chuo.com/gdg.jpeg" />
 
   <meta property="og:title" content="ブログ" />
+  <meta property="og:description" content="GDGoC Chuo University のメンバーが、開発の裏側やイベントの様子を紹介するブログです。" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ja_JP" />
   <meta property="og:site_name" content="GDGoC Chuo University" />
@@ -16,50 +20,121 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@gdgs_chuo" />
 
-  <link rel="stylesheet" href="/text-page.css" />
+  <link rel="stylesheet" href="/css/blog.css" />
 </head>
 
 <body>
   <header>
     <div id="header-inner">
-      <a id="header-home-link" href="/">GDGoC Chuo University</a>
+      <a id="header-home-link" href="/">
+        <picture>
+          <source srcset="/images/logo/logo-dark.png" media="(prefers-color-scheme: dark)">
+          <img src="/images/logo/logo.png" alt="GDGoC Chuo University" width="1920" height="390">
+        </picture>
+      </a>
+      <button id="menu-button" type="button" popovertarget="header-nav" aria-label="メニュー"></button>
+      <nav id="header-nav" aria-label="メインメニュー" popover>
+        <a href="/about">サークル紹介</a>
+        <a href="/blog" aria-current="page">ブログ</a>
+        <a href="/projects">プロジェクト</a>
+        <a class="join-link" href="/about#join">参加する</a>
+        <a class="icon-link icon-x" href="https://x.com/gdgs_chuo" aria-label="X"></a>
+        <a class="icon-link icon-instagram" href="https://www.instagram.com/gdgs_chuo" aria-label="Instagram"></a>
+      </nav>
     </div>
   </header>
   <main>
-    <div id="main-inner" class="text-content">
-      <h1>ブログ</h1>
-      <ul>
-        <li>
-          <a href="/blog/7"
-            >2026年度中央大学国際情報学部オープンキャンパスの振り返り(2026年)</a
-          >
+    <div id="main-inner">
+      <div id="title">
+        <h1>ブログ</h1>
+        <p id="lead">開発の裏側やイベントの様子を、メンバーが書いています。</p>
+      </div>
+      <div id="tools">
+        <div id="filters"></div>
+        <button id="random" type="button" hidden><b aria-hidden="true">?</b> ランダム</button>
+      </div>
+      <div id="blog">
+      <ul id="posts">
+        <!-- 新しい記事を先頭に追加 -->
+        <li class="entry">
+          <div>
+            <p class="entry-meta">2026年12月 / イベント</p>
+            <h2 class="entry-title"><a href="/blog/9">初心者でも大丈夫！ 2026年の定例イベントを振り返ります</a></h2>
+            <p class="entry-description">Webサイト作りからAIチャットボットまで、2026年に開催した6回の定例イベントの内容をまとめて紹介します。</p>
+          </div>
+          <div class="entry-image"><img src="/blog/9/april.jpg" alt="" width="1200" height="900" /></div>
         </li>
-        <li>
-          <a href="/blog/6"
-            >【イベントレポート】GDGoC
-            関東合同新歓に参加してきました！(2026年)</a
-          >
+        <li class="entry">
+          <div>
+            <p class="entry-meta">2026年11月 / イベント</p>
+            <h2 class="entry-title"><a href="/blog/8">幼稚園生も楽しめる！ 体を動かすリズムゲーム「サウンドイッチ」を学園祭に出展しました</a></h2>
+            <p class="entry-description">バトンを振って具材を切るリズムゲームを自作しました。仕組みと、子どもたちでにぎわった当日の様子を紹介します。</p>
+          </div>
+          <div class="entry-image"><img src="/blog/8/logo.jpg" alt="" width="1200" height="900" /></div>
         </li>
-        <li>
-          <a href="/blog/5"
-            >新入生歓迎イベントとしてWebサイト作成会とBBQを開催しました！(2026年)</a
-          >
+        <li class="entry">
+          <div>
+            <p class="entry-meta">2026年8月 / イベント</p>
+            <h2 class="entry-title"><a href="/blog/7">2026年度中央大学国際情報学部オープンキャンパスの振り返り</a></h2>
+            <p class="entry-description">高校生向けに、画像認識AIを使ったWebアプリ作りの体験企画を担当しました。準備と当日の運営で得た気づきや反省点をまとめます。</p>
+          </div>
+          <div class="entry-image"><img src="/blog/7/speaker.jpg" alt="" width="3326" height="2268" /></div>
         </li>
-        <li>
-          <a href="/blog/4"
-            >中大生の「困った」を解決するアプリ『Chuinfo』を作って学んだ、UIと実装の話（2026年）</a
-          >
+        <li class="entry">
+          <div>
+            <p class="entry-meta">2026年5月 / イベント</p>
+            <h2 class="entry-title"><a href="/blog/6">【イベントレポート】GDGoC 関東合同新歓に参加してきました！</a></h2>
+            <p class="entry-description">Google渋谷オフィスで開催された関東合同新歓に参加し、Googleの最新技術を使ったハッカソンに挑戦しました。</p>
+          </div>
+          <div class="entry-image"></div>
         </li>
-        <li>
-          <a href="/blog/3"
-            >初心者向けプログラミング言語 Puffin を作った（2025年）</a
-          >
+        <li class="entry">
+          <div>
+            <p class="entry-meta">2026年4月 / イベント</p>
+            <h2 class="entry-title"><a href="/blog/5">新入生歓迎イベントとしてWebサイト作成会とBBQを開催しました！</a></h2>
+            <p class="entry-description">HTMLとCSSの基礎を学ぶWebサイト作成会と、新入生と上級生が親睦を深めるBBQを行いました。</p>
+          </div>
+          <div class="entry-image"></div>
         </li>
-        <li><a href="/blog/2">2025年度大学祭（2025年）</a></li>
-        <li>
-          <a href="/blog/1">公式サイトを作りました！（2025年）</a>
+        <li class="entry">
+          <div>
+            <p class="entry-meta">2026年3月 / 開発</p>
+            <h2 class="entry-title"><a href="/blog/4">中大生の「困った」を解決するアプリ『Chuinfo』を作って学んだ、UIと実装の話</a></h2>
+            <p class="entry-description">課題の締め切りや生協の営業時間をまとめて確認できるスマホアプリ。開発でこだわった点と苦労した点を紹介します。</p>
+          </div>
+          <div class="entry-image"><img src="/blog/4/timetable-light.jpeg" alt="" width="634" height="1280" loading="lazy" /></div>
+        </li>
+        <li class="entry">
+          <div>
+            <p class="entry-meta">2025年11月 / 開発</p>
+            <h2 class="entry-title"><a href="/blog/3">初心者向けプログラミング言語 Puffin を作った</a></h2>
+            <p class="entry-description">大学祭のゲーム開発体験のために、初心者でも読み書きしやすいプログラミング言語を自作した話です。</p>
+          </div>
+          <div class="entry-image"><img src="/blog/3/puffin.jpeg" alt="" width="1280" height="853" loading="lazy" /></div>
+        </li>
+        <li class="entry">
+          <div>
+            <p class="entry-meta">2025年11月 / イベント</p>
+            <h2 class="entry-title"><a href="/blog/2">2025年度大学祭</a></h2>
+            <p class="entry-description">体験企画「レトロゲーム魔改造！」を出展し、2日間で136名にゲームのアレンジを体験していただきました。</p>
+          </div>
+          <div class="entry-image"><img src="/blog/2/game.jpeg" alt="" width="1280" height="960" loading="lazy" /></div>
+        </li>
+        <li class="entry">
+          <div>
+            <p class="entry-meta">2025年11月 / 開発</p>
+            <h2 class="entry-title"><a href="/blog/1">公式サイトを作りました！</a></h2>
+            <p class="entry-description">公式サイトの紹介と、トップページのASCIIアートアニメーションの仕組みについて。</p>
+          </div>
+          <div class="entry-image"><img src="/blog/1/render.jpeg" alt="" width="1280" height="1280" loading="lazy" /></div>
         </li>
       </ul>
+      <div id="preview" aria-hidden="true" hidden></div>
+      </div>
+      <p id="keys"><kbd>↑</kbd> <kbd>↓</kbd> 選ぶ　<kbd>←</kbd> <kbd>→</kbd> ジャンル　<kbd>Enter</kbd> 読む　<kbd>R</kbd> ランダム</p>
     </div>
   </main>
+  <script src="/js/choose.js"></script>
+  <script src="/js/blog.js"></script>
 </body>
+</html>

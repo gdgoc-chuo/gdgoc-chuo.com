@@ -1,0 +1,29 @@
+/* ゲームの選択画面の土台（プロジェクト・ブログ）。全体が1画面に収まるように高さを配分する */
+main {
+	height: calc(100svh - var(--header-height));
+	min-height: 28.5rem;
+	margin: 0;
+	padding: 1.5rem 1rem 1rem;
+}
+
+#main-inner {
+	display: flex;
+	flex-direction: column;
+	max-width: 64rem;
+	height: 100%;
+	max-height: 44rem;
+	margin: auto;
+}
+
+#keys {
+	margin-top: 0.75rem;
+	font-size: 0.75rem;
+	text-align: center;
+	color: var(--muted-color);
+}
+
+kbd {
+	padding: 0 0.35rem;
+	border: solid 1px var(--line-color);
+	color: var(--accent-color);
+}

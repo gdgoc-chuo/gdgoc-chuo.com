@@ -1,0 +1,147 @@
+/* 各記事の下のおすすめ記事 */
+.posts {
+	max-width: 50rem;
+	margin: 4rem auto 0;
+	padding-top: 2.5rem;
+	border-top: solid 1px var(--line-color);
+}
+
+.posts-heading {
+	margin-bottom: 1.5rem;
+	font-size: 1.25rem;
+	font-weight: 700;
+}
+
+.posts-heading::before {
+	content: "> ";
+	font-weight: inherit;
+	color: var(--accent-color);
+}
+
+.posts ul {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.5rem;
+}
+
+.posts .entry {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
+/* 画面に入ったら順番に現れる */
+.posts.waiting .entry {
+	opacity: 0;
+	transform: translateY(1.5rem);
+}
+
+.posts.shown .entry {
+	transition:
+		opacity 0.4s,
+		transform 0.4s;
+}
+
+.posts.shown .entry:nth-child(2) {
+	transition-delay: 0.12s;
+}
+
+.posts.shown .entry:nth-child(3) {
+	transition-delay: 0.24s;
+}
+
+.posts .entry-image {
+	order: -1;
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: var(--tile-color);
+}
+
+.posts .entry-image img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.4s;
+}
+
+.posts .entry-image:empty::before {
+	content: "< >";
+	font-size: 2rem;
+	font-weight: 700;
+	color: var(--accent-color);
+}
+
+.posts .entry-meta {
+	font-size: 0.8rem;
+	color: var(--muted-color);
+}
+
+.posts .entry-title {
+	margin-top: 0.35rem;
+	font-size: 0.95rem;
+	font-weight: 700;
+	line-height: 1.5;
+	word-break: auto-phrase;
+	overflow-wrap: anywhere;
+}
+
+.posts .entry-title a {
+	font-weight: inherit;
+	transition: color 0.2s;
+}
+
+.posts .entry-title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.posts .entry-description {
+	display: none;
+}
+
+.posts .entry:hover .entry-title a {
+	color: var(--accent-color);
+}
+
+.posts .entry:hover .entry-image img {
+	transform: scale(1.05);
+}
+
+.posts-more {
+	margin-top: 2rem;
+	font-size: 0.9rem;
+}
+
+.posts-more a {
+	color: var(--accent-color);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+@media (max-width: 40rem) {
+	.posts ul {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.25rem;
+	}
+
+	.posts .entry {
+		flex-direction: row;
+		gap: 1rem;
+	}
+
+	.posts .entry > div:first-child {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.posts .entry-image {
+		flex: none;
+		width: 7rem;
+		align-self: flex-start;
+	}
+}

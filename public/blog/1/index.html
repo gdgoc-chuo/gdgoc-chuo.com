@@ -1,33 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
 <head>
 	<title>公式サイトを作りました！</title>
 
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width">
+	<meta name="description" content="公式サイトの紹介と、トップページのASCIIアートアニメーションの仕組みについて。">
 
 	<link rel="icon" type="image/jpeg" href="https://gdgoc-chuo.com/gdg.jpeg">
 
 	<meta property="og:title" content="公式サイトを作りました！">
+	<meta property="og:description" content="公式サイトの紹介と、トップページのASCIIアートアニメーションの仕組みについて。">
 	<meta property="og:type" content="website">
 	<meta property="og:locale" content="ja_JP">
 	<meta property="og:site_name" content="GDGoC Chuo University">
 	<meta property="og:url" content="https://gdgoc-chuo.com/blog/1">
-	<meta property="og:image" content="https://gdgoc-chuo.com/gdg.jpeg">
+	<meta property="og:image" content="https://gdgoc-chuo.com/blog/1/render.jpeg">
 
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:site" content="@gdgs_chuo">
 
-	<link rel="stylesheet" href="/text-page.css">
+	<link rel="stylesheet" href="/css/text-page.css">
 </head>
 
 <body>
 	<header>
 		<div id="header-inner">
-			<a id="header-home-link" href="/">GDGoC Chuo University</a>
+			<a id="header-home-link" href="/">
+				<picture>
+					<source srcset="/images/logo/logo-dark.png" media="(prefers-color-scheme: dark)">
+					<img src="/images/logo/logo.png" alt="GDGoC Chuo University" width="1920" height="390">
+				</picture>
+			</a>
+			<button id="menu-button" type="button" popovertarget="header-nav" aria-label="メニュー"></button>
+			<nav id="header-nav" aria-label="メインメニュー" popover>
+				<a href="/about">サークル紹介</a>
+				<a href="/blog" aria-current="true">ブログ</a>
+				<a href="/projects">プロジェクト</a>
+				<a class="join-link" href="/about#join">参加する</a>
+				<a class="icon-link icon-x" href="https://x.com/gdgs_chuo" aria-label="X"></a>
+				<a class="icon-link icon-instagram" href="https://www.instagram.com/gdgs_chuo" aria-label="Instagram"></a>
+			</nav>
 		</div>
 	</header>
 	<main>
 		<div id="main-inner" class="text-content">
 			<h1>公式サイトを作りました！</h1>
+			<p class="article-date">2025年11月</p>
 			<p>
 				GDGoC Chuo University
 				の公式サイトを作りました！ サイト自体は去年の11月頃からありましたがやっとブログを追加しました。すでに記事が4つ公開されています。
@@ -46,6 +65,10 @@
 				は
 				<a href="https://workers.cloudflare.com">Cloudflare Workers</a>
 				で Static Assets としてデプロイしています。
+			</p>
+			<p>
+				<strong>追記（2026年12月）：</strong>
+				2026年6月に、フレームワークを使わない HTML と CSS だけの構成に書き直しました。現在は GitHub Pages で公開しています。
 			</p>
 			<p>
 				僕はバックエンドをメインにやってるのでそんなに CSS
@@ -84,5 +107,12 @@
 			</p>
 			<pre><code>font-size: min(calc(100vw / 200 * 1.5), calc(80vh / 60), 0.7rem);</code></pre>
 		</div>
+		<section class="posts" data-posts="related">
+			<h2 class="posts-heading">おすすめ記事</h2>
+			<p class="posts-more"><a href="/blog">ブログ一覧へ</a></p>
+		</section>
 	</main>
+	<script src="/js/choose.js"></script>
+	<script src="/js/posts.js"></script>
 </body>
+</html>

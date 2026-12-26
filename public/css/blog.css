@@ -1,0 +1,397 @@
+@import "/css/list-page.css";
+@import "/css/select.css" (min-width: 40.01rem);
+
+h1::after {
+	content: "_";
+	font-weight: inherit;
+	color: var(--accent-color);
+	animation: blink 1s steps(2, jump-none) infinite;
+}
+
+@keyframes blink {
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes nudge {
+	to {
+		transform: translateX(3px);
+	}
+}
+
+#tools {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem 1.5rem;
+	margin-bottom: 1rem;
+	font-size: 0.85rem;
+}
+
+#filters {
+	display: flex;
+	gap: 1rem;
+}
+
+#filters button {
+	padding: 0.25rem 0;
+	color: var(--muted-color);
+	cursor: pointer;
+}
+
+#filters button:hover,
+#filters button[aria-pressed="true"] {
+	color: var(--accent-color);
+}
+
+#filters button[aria-pressed="true"] {
+	text-decoration: underline;
+	text-underline-offset: 0.4em;
+}
+
+#random {
+	padding: 0.25rem 0;
+	color: var(--muted-color);
+	cursor: pointer;
+}
+
+#random[hidden] {
+	display: none;
+}
+
+#random b {
+	display: inline-block;
+	width: 1.5em;
+	margin-right: 0.25em;
+	font-weight: 700;
+	text-align: center;
+	color: var(--page-color);
+	background-color: var(--accent-color);
+}
+
+#random:hover {
+	color: var(--accent-color);
+}
+
+/* ランダムで決まった記事が点滅する */
+.entry.landed {
+	animation: flash 0.1s steps(2, jump-none) 6 alternate;
+}
+
+#keys {
+	display: none;
+}
+
+@media (max-width: 40rem) {
+	#lead {
+		margin-bottom: 1.5rem;
+	}
+
+	#preview,
+	.random-entry {
+		display: none;
+	}
+
+	/* ジャンルとランダムは、スクロールしても手の届くところに残す */
+	#tools {
+		position: sticky;
+		top: var(--header-height);
+		z-index: 5;
+		flex-wrap: nowrap;
+		gap: 0.4rem;
+		margin: 0 -1rem;
+		padding: 0.6rem 1rem;
+		font-size: min(0.9rem, 3.6vw);
+		white-space: nowrap;
+		background-color: var(--page-color);
+	}
+
+	#filters {
+		gap: 0.4rem;
+	}
+
+	#filters button,
+	#random {
+		padding: 0.55em 0.6em;
+		border: solid 1px var(--line-color);
+	}
+
+	#filters button[aria-pressed="true"] {
+		text-decoration: none;
+		color: var(--page-color);
+		border-color: var(--accent-color);
+		background-color: var(--accent-color);
+	}
+
+	#posts .entry {
+		scroll-margin: 8rem 0 2rem;
+		transition: transform 0.15s;
+	}
+
+	#posts .entry[hidden] {
+		display: none;
+	}
+
+	#posts .entry:active {
+		transform: scale(0.98);
+	}
+
+	#posts .entry-description {
+		display: -webkit-box;
+		overflow: hidden;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+	}
+
+	#posts.picking .entry.selected {
+		background-color: var(--tile-color);
+		box-shadow:
+			-1rem 0 var(--tile-color),
+			1rem 0 var(--tile-color);
+	}
+
+	#posts.picking .entry.selected .entry-title a {
+		color: var(--accent-color);
+	}
+
+	#posts.picking .entry.selected .entry-title::before {
+		content: "▶ ";
+		color: var(--accent-color);
+	}
+}
+
+@media (min-width: 40.01rem) {
+	/* 一覧の中の「ランダム」を使う */
+	#random {
+		display: none;
+	}
+
+	.entry-title button {
+		font-weight: inherit;
+		cursor: pointer;
+	}
+
+	.entry-title button::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+	}
+
+	#posts .entry.selected .entry-title button {
+		color: var(--accent-color);
+	}
+
+	/* 記事を選んだら、右の画面も一緒に点滅する */
+	#blog:has(.chosen) #preview {
+		animation: flash 0.1s steps(2, jump-none) 6 alternate;
+	}
+
+	#title {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1.5rem;
+		margin-bottom: 0.75rem;
+	}
+
+	h1 {
+		font-size: 1.5rem;
+	}
+
+	#lead {
+		margin: 0;
+		font-size: 0.75rem;
+	}
+
+	#blog {
+		flex: 1;
+		min-height: 0;
+		display: grid;
+		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+		grid-template-rows: minmax(0, 1fr);
+		gap: 1.5rem;
+	}
+
+	/* 左: 記事の一覧 */
+	#posts {
+		overflow-y: auto;
+		scrollbar-width: none;
+		border-top: solid 1px var(--line-color);
+	}
+
+	#posts .entry {
+		display: block;
+		padding: 0.5rem 0.75rem 0.5rem 1.75rem;
+		border-top: none;
+		border-bottom: solid 1px var(--line-color);
+	}
+
+	#posts .entry[hidden] {
+		display: none;
+	}
+
+	#posts .entry-image,
+	#posts .entry-description {
+		display: none;
+	}
+
+	#posts .entry-meta {
+		font-size: 0.7rem;
+	}
+
+	#posts .entry-title {
+		margin-top: 0.15rem;
+		font-size: 0.85rem;
+		line-height: 1.45;
+	}
+
+	#posts .entry.selected {
+		background-color: var(--tile-color);
+	}
+
+	#posts .entry.selected::before {
+		content: "▶";
+		position: absolute;
+		top: calc(50% - 0.5em);
+		left: 0.4rem;
+		line-height: 1;
+		color: var(--accent-color);
+		animation: nudge 0.5s steps(2, jump-none) infinite alternate;
+	}
+
+	#posts .entry.selected .entry-title a {
+		color: var(--accent-color);
+	}
+
+	.entry-title button:focus-visible {
+		outline: none;
+	}
+
+	#posts .entry:has(.entry-title :is(a, button):focus-visible) {
+		outline: solid 2px var(--accent-color);
+	}
+
+	#posts .entry:has(.entry-title :is(a, button):focus-visible) {
+		outline-offset: -2px;
+	}
+
+	/* 右: 選択中の記事 */
+	#preview {
+		min-height: 0;
+		display: flex;
+		flex-direction: column;
+		cursor: pointer;
+	}
+
+	#preview[hidden] {
+		display: none;
+	}
+
+	#preview .entry-image {
+		position: relative;
+		flex: 1;
+		min-height: 0;
+		aspect-ratio: auto;
+		border: solid 1px var(--accent-color);
+	}
+
+	#preview .entry-image::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: repeating-linear-gradient(rgb(0 0 0 / 0.1) 0 1px, transparent 1px 4px);
+	}
+
+	#preview .entry-image img {
+		position: absolute;
+		inset: 0;
+		animation: enter-image 0.3s steps(6);
+	}
+
+	#preview .entry-image.empty::before {
+		content: "< >";
+		font-size: 4rem;
+		font-weight: 700;
+		color: var(--accent-color);
+	}
+
+	/* RPG の会話ウィンドウ風 */
+	#message {
+		position: relative;
+		height: 12.5rem;
+		margin-top: 0.75rem;
+		padding: 0.9rem 1rem;
+		overflow: hidden;
+		border: double 4px var(--accent-color);
+	}
+
+	#message h2 {
+		font-size: 1rem;
+		font-weight: 700;
+		line-height: 1.5;
+		word-break: auto-phrase;
+	}
+
+	#message .entry-meta {
+		margin: 0 0 0.2rem;
+		font-size: 0.75rem;
+		color: var(--accent-color);
+	}
+
+	#message p:not(.entry-meta) {
+		margin-top: 0.5rem;
+		font-size: 0.8rem;
+		line-height: 1.7;
+	}
+
+	#message::after {
+		content: "▼";
+		position: absolute;
+		right: 0.75rem;
+		bottom: 0.4rem;
+		font-size: 0.8rem;
+		color: var(--accent-color);
+		animation: blink 0.8s steps(2, jump-none) infinite;
+	}
+}
+
+@keyframes enter-image {
+	from {
+		clip-path: inset(0 100% 0 0);
+	}
+	to {
+		clip-path: inset(0);
+	}
+}
+
+@media (min-width: 40.01rem) and (hover: hover) {
+	#keys {
+		display: block;
+	}
+}
+
+/* 背の低い画面でも、画像が横長になりすぎないようにする */
+@media (min-width: 60rem) and (max-height: 45rem) {
+	#blog {
+		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+	}
+
+	#message {
+		height: 10.5rem;
+		padding: 0.7rem 0.9rem;
+	}
+
+	#message h2 {
+		font-size: 0.9rem;
+		line-height: 1.45;
+	}
+
+	#message p:not(.entry-meta) {
+		display: -webkit-box;
+		overflow: hidden;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+	}
+}

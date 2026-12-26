@@ -208,6 +208,7 @@
 }
 
 .text-content figcaption {
+	text-align: center;
 	font-size: 0.85rem;
 	color: #888888;
 	font-style: italic;

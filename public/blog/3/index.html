@@ -1,33 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
 <head>
 	<title>初心者向けプログラミング言語 Puffin を作った</title>
 
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width">
+	<meta name="description" content="大学祭のゲーム開発体験のために、初心者でも読み書きしやすいプログラミング言語を自作した話です。">
 
 	<link rel="icon" type="image/jpeg" href="https://gdgoc-chuo.com/gdg.jpeg">
 
 	<meta property="og:title" content="初心者向けプログラミング言語 Puffin を作った">
+	<meta property="og:description" content="大学祭のゲーム開発体験のために、初心者でも読み書きしやすいプログラミング言語を自作した話です。">
 	<meta property="og:type" content="website">
 	<meta property="og:locale" content="ja_JP">
 	<meta property="og:site_name" content="GDGoC Chuo University">
 	<meta property="og:url" content="https://gdgoc-chuo.com/blog/3">
-	<meta property="og:image" content="https://gdgoc-chuo.com/gdg.jpeg">
+	<meta property="og:image" content="https://gdgoc-chuo.com/blog/3/puffin.jpeg">
 
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:site" content="@gdgs_chuo">
 
-	<link rel="stylesheet" href="/text-page.css">
+	<link rel="stylesheet" href="/css/text-page.css">
 </head>
 
 <body>
 	<header>
 		<div id="header-inner">
-			<a id="header-home-link" href="/">GDGoC Chuo University</a>
+			<a id="header-home-link" href="/">
+				<picture>
+					<source srcset="/images/logo/logo-dark.png" media="(prefers-color-scheme: dark)">
+					<img src="/images/logo/logo.png" alt="GDGoC Chuo University" width="1920" height="390">
+				</picture>
+			</a>
+			<button id="menu-button" type="button" popovertarget="header-nav" aria-label="メニュー"></button>
+			<nav id="header-nav" aria-label="メインメニュー" popover>
+				<a href="/about">サークル紹介</a>
+				<a href="/blog" aria-current="true">ブログ</a>
+				<a href="/projects">プロジェクト</a>
+				<a class="join-link" href="/about#join">参加する</a>
+				<a class="icon-link icon-x" href="https://x.com/gdgs_chuo" aria-label="X"></a>
+				<a class="icon-link icon-instagram" href="https://www.instagram.com/gdgs_chuo" aria-label="Instagram"></a>
+			</nav>
 		</div>
 	</header>
 	<main>
 		<div id="main-inner" class="text-content">
 			<h1>初心者向けプログラミング言語 Puffin を作った</h1>
+			<p class="article-date">2025年11月</p>
 			<p>
 				2025年11月1日、2日に中央大学の文化祭でゲーム開発体験を行いました。プログラミングやドット絵制作、効果音づくりなど、ゲーム開発のさまざまな工程を体験でき、作ったゲームを最後に遊べました。
 			</p>
@@ -291,5 +310,12 @@ if $arg.state == &quot;idle&quot;:
 				</figcaption>
 			</figure>
 		</div>
+		<section class="posts" data-posts="related">
+			<h2 class="posts-heading">おすすめ記事</h2>
+			<p class="posts-more"><a href="/blog">ブログ一覧へ</a></p>
+		</section>
 	</main>
+	<script src="/js/choose.js"></script>
+	<script src="/js/posts.js"></script>
 </body>
+</html>
